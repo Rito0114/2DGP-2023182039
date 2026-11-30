@@ -1,0 +1,22 @@
+digraph zombie_behavior_tree {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11];
+    edge [color="#8892a0"];
+
+    root        [label="Selector\nChase or Patrol\nmemory=False", fillcolor="#dbeafe", color="#2563eb"];
+    chase       [label="Sequence\nChase Boy\nmemory=False", fillcolor="#dcfce7", color="#16a34a"];
+    patrol      [label="Sequence\nPatrol\nmemory=True", fillcolor="#dcfce7", color="#16a34a"];
+    is_boy_near [label="IsBoyNear\ndistance <= 7 m (233 px)", fillcolor="#fef3c7", color="#d97706"];
+    move_chase  [label="MoveTo\ntarget = boy position", fillcolor="#e5e7eb", color="#4b5563"];
+    set_loc     [label="SetPatrolLocation\nwaypoints[index] -> blackboard / tx, ty", fillcolor="#e5e7eb", color="#4b5563"];
+    move_patrol [label="MoveTo\ntarget = tx, ty", fillcolor="#e5e7eb", color="#4b5563"];
+    advance     [label="AdvancePatrol\nindex = (index + 1) % 8", fillcolor="#e5e7eb", color="#4b5563"];
+
+    root -> chase [label="priority 1"];
+    root -> patrol [label="fallback"];
+    chase -> is_boy_near;
+    chase -> move_chase;
+    patrol -> set_loc;
+    patrol -> move_patrol;
+    patrol -> advance;
+}
